@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CineMatch</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f3ff;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#7c3aed;
+}
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.info{
+padding:15px;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.fav-btn{
+background:#7c3aed;
+color:white;
+width:100%;
+margin-top:10px;
+}
+
+.logout{
+background:red;
+color:white;
+}
+
+.search-btn{
+background:#7c3aed;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+🎬 CineMatch
+</div>
+
+<div style="display:flex;gap:10px;align-items:center;">
+
+<h3>Welcome {{user}}</h3>
+
+<form method="POST">
+
+<input type="text"
+name="search"
+placeholder="search">
+
+<button class="search-btn">
+Search
+</button>
+
+</form>
+
+<a href="/logout">
+
+<button class="logout">
+Logout
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="movies">
+
+{% for movie in movies %}
+
+<div class="card">
+
+<img src="{{movie.img}}">
+
+<div class="info">
+
+<h2>{{movie.title}}</h2>
+
+<p>{{movie.genre}}</p>
+
+<p>{{movie.rating}}</p>
+
+{% if movie.title in favorites.get(user, []) %}
+
+<a href="/remove_favorite/{{movie.title}}">
+
+<button class="fav-btn">
+Remove Favorite ❤️
+</button>
+
+</a>
+
+{% else %}
+
+<a href="/favorite/{{movie.title}}">
+
+<button class="fav-btn">
+Add Favorite 🤍
+</button>
+
+</a>
+
+{% endif %}
+
+<p>
+
+Your Rating:
+{{ ratings.get(user, {}).get(movie.title, '0') }} ⭐
+
+</p>
+
+<div style="display:flex;gap:5px;flex-wrap:wrap;">
+
+{% for i in range(1,6) %}
+
+<a href="/rate/{{movie.title}}/{{i}}">
+
+<button>
+{{i}} ⭐
+</button>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>
